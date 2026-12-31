@@ -1,5 +1,22 @@
 # Taste Skill 繁體中文版（taste-skill-zh-TW）
 
+## 版本說明：本 repo 已停止更新
+
+這裡的翻譯對應原版 commit [`e988add`](https://github.com/Leonxlnx/taste-skill/commit/e988add20dab0fa97d7a76781c48961c8184288e)（2026-07-23），之後的改動都沒有收進來。最新內容請看原版 [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill)。
+
+原版後來的主要變動（依原版 [CHANGELOG](https://github.com/Leonxlnx/taste-skill/blob/main/CHANGELOG.md)，查到 2026-12-26 為止）：
+
+- 主 skill `design-taste-frontend` 在 2.0.0（2026-10-13）整個重寫，名稱沒變。這裡的 `skills/taste-skill` 是重寫前的舊版，單一檔案 1206 行；原版現在的 `SKILL.md` 是 68 行，另外搭配參考文件與腳本。
+- 2.1.1（2026-10-19）把圖像類的 `imagegen-frontend-web`、`imagegen-frontend-mobile`、`brandkit`、`image-to-code` 移到 [Leonxlnx/imagegen-skills](https://github.com/Leonxlnx/imagegen-skills)，`redesign-existing-projects` 併入主 skill，`full-output-enforcement` 移除。
+- 2.1.3（2026-10-19）把 soft、minimalist、brutalist、gpt-taste、Stitch、v1 與舊版主 skill 移到 [Leonxlnx/taste-skill-classics](https://github.com/Leonxlnx/taste-skill-classics)。
+
+如果還是要用這個翻譯版：
+
+- 這裡的 skill 都沒有設定 `disable-model-invocation`，全部裝起來時，每一個都可能被 agent 自動啟動，規則可能互相干擾。建議只複製你要用的那一個資料夾，做法見下方「安裝」的手動複製。
+- `skills/taste-skill` 與原版現行的主 skill 同名（`design-taste-frontend`），兩份不要同時裝。
+
+---
+
 > 專治 AI 做出來的介面一看就知道是 AI 做的。
 
 這是 [Leonxlnx/taste-skill](https://github.com/Leonxlnx/taste-skill) 的**繁體中文在地化版本**。原專案是 2026 年最受注目的 agent skill 之一，用一整套設計規則取代 AI 的預設審美，讓產出的介面不再是那種千篇一律的樣板長相。
@@ -22,11 +39,13 @@ taste-skill 的做法是在動手之前先強制 agent 讀懂情境——這是�
 
 ## 內容
 
+以下是 2026-07-23 當時的 skill 清單，不是原版現況。
+
 **核心設計 skill**
 
 | Skill | 用途 |
 |---|---|
-| `taste-skill` | 主 skill。landing page、作品集、改版的完整設計規範（1200 行） |
+| `taste-skill` | 當時的主 skill，原版已重寫。landing page、作品集、改版的完整設計規範（1206 行） |
 | `taste-skill-v1` | 前一代版本，規則較精簡，適合輕量使用 |
 | `redesign-skill` | 改版專用：先稽核現況，再決定保留什麼、翻掉什麼 |
 | `output-skill` | 產出格式規範 |
@@ -58,7 +77,7 @@ taste-skill 的做法是在動手之前先強制 agent 讀懂情境——這是�
 
 ### Claude Code
 
-**方式一：plugin marketplace（最快）**
+**方式一：plugin marketplace（會一次裝全部）**
 
 ```
 /plugin marketplace add Hayatelin/taste-skill-zh-TW
@@ -66,6 +85,8 @@ taste-skill 的做法是在動手之前先強制 agent 讀懂情境——這是�
 ```
 
 **方式二：手動複製**
+
+下面兩段會複製全部 skill；只要一個的話，看最後一段。
 
 ```bash
 git clone https://github.com/Hayatelin/taste-skill-zh-TW.git
@@ -79,10 +100,16 @@ git clone https://github.com/Hayatelin/taste-skill-zh-TW.git
 Copy-Item -Recurse taste-skill-zh-TW\skills\* $env:USERPROFILE\.claude\skills\
 ```
 
-只裝主 skill 就夠用的話：
+只裝一個（建議）：先執行上面的 `git clone`，再複製要用的資料夾。以舊版主 skill 為例：
 
 ```bash
 cp -r taste-skill-zh-TW/skills/taste-skill ~/.claude/skills/
+```
+
+Windows PowerShell：
+
+```powershell
+Copy-Item -Recurse taste-skill-zh-TW\skills\taste-skill $env:USERPROFILE\.claude\skills\
 ```
 
 ### 其他 agent
@@ -113,7 +140,7 @@ cp -r taste-skill-zh-TW/skills/taste-skill ~/.claude/skills/
 
 ## 關於這個繁中版
 
-**完整翻譯，沒有摘要。** 15 個檔案、約 6800 行，包含 1206 行的主 skill，全部逐節對照翻譯，章節、表格、程式碼區塊數與原文一致。
+**完整翻譯，沒有摘要。** 15 個檔案、約 6800 行，包含 1206 行的舊版主 skill，全部逐節對照翻譯，章節、表格、程式碼區塊數與當時的原文一致。
 
 **設計術語保留英文或中英並列。** hero、CTA、above the fold、bento grid、full-bleed、negative space、type scale 這些詞，台灣設計圈本來就講英文，翻成中文反而看不懂。首次出現時以「中文（英文）」呈現，之後保留英文。
 
@@ -134,4 +161,4 @@ MIT License。
 
 覺得好用的話，請優先去給[原專案](https://github.com/Leonxlnx/taste-skill)一顆星。
 
-翻譯有問題、用詞不順、或發現漏譯，歡迎開 issue 或送 PR。
+本 repo 已停止更新，不再處理 issue 與 PR。
